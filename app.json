@@ -3,7 +3,7 @@
   "slug": "vietar-packs",
   "name": "VietAR Packs — Regional species packs for VietAR: names, photos and sounds of local wildlife and plants",
   "version": "0.2.1",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "Regional species packs for VietAR: names, photos and sounds of local wildlife and plants",
   "egress": [],
   "permissions": [
@@ -15,8 +15,8 @@
   "storageKeys": [
     "vietar-packs.packs"
   ],
-  "sizeBytes": 513054,
-  "sha256": "9084f4ec790130196cac4acdd40f349b6134d58fd1e63b74215b6070ce6417bc",
+  "sizeBytes": 513114,
+  "sha256": "b3981cf253a7db7f408d8ff5a0cf25592068798d98aa0a93cbf7faf5a4e933aa",
   "csp": {
     "present": true,
     "directives": {
@@ -27,7 +27,8 @@
       "base-uri": "'none'",
       "form-action": "'none'",
       "manifest-src": "'self'",
-      "worker-src": "'self'"
+      "worker-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"
