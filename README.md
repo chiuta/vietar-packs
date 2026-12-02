@@ -56,7 +56,7 @@ See `ISSUES_GOOD_FIRST.md` for ready-made tasks.
 
 ## License
 
-Code: MIT. Data: every pack states its own licence (CC0-1.0, CC-BY-4.0 or CC-BY-SA-4.0); the built-in packs are CC0-1.0. Photos and sounds keep their own licences: each one names its author, licence and source. Contributed data: state its source; it is released under the licence of the pack it joins.
+Code: Apache-2.0. Data: every pack states its own licence (CC0-1.0, CC-BY-4.0 or CC-BY-SA-4.0); the built-in packs are CC0-1.0. Photos and sounds keep their own licences: each one names its author, licence and source. Contributed data: state its source; it is released under the licence of the pack it joins.
 
 ## Support
 

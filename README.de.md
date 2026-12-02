@@ -56,7 +56,7 @@ Siehe `ISSUES_GOOD_FIRST.md` für fertige Aufgaben.
 
 ## Lizenz
 
-Code: MIT. Daten: Jedes Paket nennt seine eigene Lizenz (CC0-1.0, CC-BY-4.0 oder CC-BY-SA-4.0); die eingebauten Pakete stehen unter CC0-1.0. Fotos und Laute behalten ihre eigenen Lizenzen: Jedes nennt Urheber, Lizenz und Quelle. Beigesteuerte Daten: Quelle angeben; sie stehen unter der Lizenz des Pakets, dem sie sich anschließen.
+Code: Apache-2.0. Daten: Jedes Paket nennt seine eigene Lizenz (CC0-1.0, CC-BY-4.0 oder CC-BY-SA-4.0); die eingebauten Pakete stehen unter CC0-1.0. Fotos und Laute behalten ihre eigenen Lizenzen: Jedes nennt Urheber, Lizenz und Quelle. Beigesteuerte Daten: Quelle angeben; sie stehen unter der Lizenz des Pakets, dem sie sich anschließen.
 
 ## Unterstützung
 

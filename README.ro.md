@@ -56,7 +56,7 @@ Vezi `ISSUES_GOOD_FIRST.md` pentru sarcini gata pregătite.
 
 ## Licență
 
-Cod: MIT. Date: fiecare pachet își indică licența (CC0-1.0, CC-BY-4.0 sau CC-BY-SA-4.0); pachetele incluse sunt CC0-1.0. Fotografiile și sunetele își păstrează licențele lor: fiecare numește autorul, licența și sursa. Datele contribuite: indică sursa; sunt publicate sub licența pachetului la care se adaugă.
+Cod: Apache-2.0. Date: fiecare pachet își indică licența (CC0-1.0, CC-BY-4.0 sau CC-BY-SA-4.0); pachetele incluse sunt CC0-1.0. Fotografiile și sunetele își păstrează licențele lor: fiecare numește autorul, licența și sursa. Datele contribuite: indică sursa; sunt publicate sub licența pachetului la care se adaugă.
 
 ## Sprijin
 

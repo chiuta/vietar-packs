@@ -56,7 +56,7 @@ Vedi `ISSUES_GOOD_FIRST.md` per attività già pronte.
 
 ## Licenza
 
-Codice: MIT. Dati: ogni pacchetto indica la propria licenza (CC0-1.0, CC-BY-4.0 o CC-BY-SA-4.0); i pacchetti incorporati sono CC0-1.0. Foto e suoni mantengono le proprie licenze: ciascuno indica autore, licenza e fonte. Dati contribuiti: indica la fonte; sono pubblicati con la licenza del pacchetto a cui si aggiungono.
+Codice: Apache-2.0. Dati: ogni pacchetto indica la propria licenza (CC0-1.0, CC-BY-4.0 o CC-BY-SA-4.0); i pacchetti incorporati sono CC0-1.0. Foto e suoni mantengono le proprie licenze: ciascuno indica autore, licenza e fonte. Dati contribuiti: indica la fonte; sono pubblicati con la licenza del pacchetto a cui si aggiungono.
 
 ## Supporto
 

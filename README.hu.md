@@ -56,7 +56,7 @@ Kész feladatok: `ISSUES_GOOD_FIRST.md`.
 
 ## Licenc
 
-Kód: MIT. Adatok: minden csomag megadja a saját licencét (CC0-1.0, CC-BY-4.0 vagy CC-BY-SA-4.0); a beépített csomagok CC0-1.0 alatt vannak. A fényképek és a hangok megtartják a saját licencüket: mindegyik megnevezi a szerzőjét, licencét és forrását. A beküldött adatoknál add meg a forrást; annak a csomagnak a licence alatt jelennek meg, amelyhez csatlakoznak.
+Kód: Apache-2.0. Adatok: minden csomag megadja a saját licencét (CC0-1.0, CC-BY-4.0 vagy CC-BY-SA-4.0); a beépített csomagok CC0-1.0 alatt vannak. A fényképek és a hangok megtartják a saját licencüket: mindegyik megnevezi a szerzőjét, licencét és forrását. A beküldött adatoknál add meg a forrást; annak a csomagnak a licence alatt jelennek meg, amelyhez csatlakoznak.
 
 ## Támogatás
 
