@@ -397,7 +397,7 @@ test('README: adresa, cerințele (ES2017, Node.js 24), cifrele din date, numele 
     for (let i = 1; i <= 6; i++) assert.ok(t.includes(I18N[l]['lim_' + i]), 'README' + sfx(l) + ': lim_' + i);
     assert.ok(t.includes('## ' + I18N[l].h_limits), 'README' + sfx(l) + ': titlul limitelor');
     // secțiunea de licență: codul este MIT, datele au licența lor, cele incluse sunt CC0-1.0
-    for (const c of ['MIT', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0']) assert.ok(t.includes(c), 'README' + sfx(l) + ': ' + c);
+    for (const c of ['Apache-2.0', 'CC0-1.0', 'CC-BY-4.0', 'CC-BY-SA-4.0']) assert.ok(t.includes(c), 'README' + sfx(l) + ': ' + c);
     for (const f of ['docs/pack-format', 'docs/contributor-guide', 'docs/review-guide', 'docs/school-class-guide', 'scripts/pack.mjs', 'scripts/validate.py', 'scripts/optimize.py', 'scripts/check_licences.mjs', 'schema.json', 'pack.schema.json']) assert.ok((t + read('CONTRIBUTING' + sfx(l) + '.md')).includes(f), 'README sau CONTRIBUTING' + sfx(l) + ' nu pomenește ' + f);
     const c = read('CONTRIBUTING' + sfx(l) + '.md');
     assert.ok(c.includes(QU[l][0] + I18N[l].tab_build + QU[l][1]), 'CONTRIBUTING' + sfx(l) + ': tab_build');
@@ -460,6 +460,6 @@ test('fișierele de proiect: licența MIT, codul de conduită în opt limbi, FUN
   assert.ok(!exists('node_modules'), 'nu sunt dependențe');
   assert.equal(read('CNAME').trim(), 'vietar-packs.chiuta.ro');
   assert.ok(!pkg.dependencies && !pkg.devDependencies, 'package.json fără dependențe');
-  assert.equal(pkg.license, 'MIT'); assert.equal(pkg.type, 'module');
+  assert.equal(pkg.license, 'Apache-2.0'); assert.equal(pkg.type, 'module');
   assert.equal(app.data, 'data/dist'); assert.deepEqual(app.files, {SPECIES_SCHEMA: 'schema.json', PACK_SCHEMA: 'pack.schema.json'});
 });
