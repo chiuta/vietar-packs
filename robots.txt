@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vietar-packs.chiuta.ro/sitemap.xml
