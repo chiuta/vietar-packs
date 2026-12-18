@@ -15,8 +15,8 @@
   "storageKeys": [
     "vietar-packs.packs"
   ],
-  "sizeBytes": 565790,
-  "sha256": "b5789b4edc978250a33a27645d97b0f582b9f21eaca1f64f81c7fba819842ca3",
+  "sizeBytes": 567405,
+  "sha256": "317e11e502879ecf4e3dee286df42b36ec564b06973855efe21b1607fbc8be98",
   "csp": {
     "present": true,
     "directives": {
