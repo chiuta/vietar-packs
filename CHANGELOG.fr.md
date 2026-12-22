@@ -6,7 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Non publié]
 
-## [0.2.1] - 2026-11-20
+## [0.2.1] - 2026-11-22
 
 ### Ajouté
 - `scripts/check_licences.mjs --api URL` : un autre point d'accès MediaWiki à la place de Commons ; le test CLI « sans réseau » utilise désormais un port local fermé et ne dépend donc plus de l'accès à Internet de la machine.
