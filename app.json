@@ -15,13 +15,13 @@
   "storageKeys": [
     "vietar-packs.packs"
   ],
-  "sizeBytes": 569843,
-  "sha256": "d622c709adf9642096ecd5f2855de9b1ab5999755b7c87d054416af7e7f7ab80",
+  "sizeBytes": 569836,
+  "sha256": "e3bb9b92597d6ff8659a551bcc1a9fe94bb4ac5c6e71808985f602b039edbdf0",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data:",
       "base-uri": "'none'",
