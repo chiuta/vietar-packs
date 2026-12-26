@@ -360,7 +360,7 @@ test('căile din README, CONTRIBUTING, ghiduri și șabloane există, iar legăt
 
 test('README, CONTRIBUTING, CHANGELOG și ISSUES_GOOD_FIRST au aceeași versiune și dată în toate cele opt limbi', () => {
   assert.equal(pkg.version, app.version);
-  assert.equal(pkg.version, '0.2.1');
+  assert.equal(pkg.version, '0.3.0');
   assert.equal(app.slug, 'vietar-packs');
   const WORD = {en: ['Version', 'Last updated'], ro: ['Versiune', 'Ultima actualizare']};
   for (const l of LANGS) {
