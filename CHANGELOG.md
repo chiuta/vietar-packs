@@ -4,12 +4,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](https://semver.org/).
 
-## 0.3.0 — 2026-12-26
-
-- Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
-- fff-kit 1.8.3 (sursa din hub, reinjectată): modulul quality — dialogul „Calitate și securitate” se deschide și la #/calitate, fără să încurce routerul aplicației.
-
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-26
+
+### Changed
+- Automatic updates v2: the “A new version is available” bar appears in the 8 interface languages, a new version is looked for when the page opens and when you return to the tab, and any republication of the page (not just a change of version number) is detected; the page reloads only after “Update”.
+- fff-kit 1.8.3 (source from the hub, re-injected): “quality” module; the “Quality and security” dialog now also opens at #/calitate, without getting in the way of the application’s router.
 
 ## [0.2.1] - 2026-11-22
 

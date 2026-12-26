@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-Versão: 0.2.1 · Última atualização: 2026-11-22
+Versão: 0.3.0 · Última atualização: 2026-12-26
 
 🌐 https://vietar-packs.chiuta.ro
 

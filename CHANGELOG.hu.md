@@ -6,6 +6,12 @@ Formátum: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](
 
 ## [Kiadatlan]
 
+## [0.3.0] - 2026-12-26
+
+### Módosítva
+- Automatikus frissítés v2: a felület 8 nyelvén megjelenik az „Új verzió érhető el” sáv, az alkalmazás megnyitáskor és a lapra való visszatéréskor keres új verziót, és az oldal minden újbóli közzétételét észleli (nem csak a verziószám változását); az oldal csak a „Frissítés” után töltődik újra.
+- fff-kit 1.8.3 (a hubból származó forrás, újra beillesztve): a „quality” modul; a „Minőség és biztonság” párbeszédablak a #/calitate címen is megnyílik, anélkül hogy zavarná az alkalmazás útválasztóját.
+
 ## [0.2.1] - 2026-11-22
 
 ### Hozzáadva

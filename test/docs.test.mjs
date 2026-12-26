@@ -374,8 +374,8 @@ test('README, CONTRIBUTING, CHANGELOG și ISSUES_GOOD_FIRST au aceeași versiune
     const c = read('CHANGELOG' + sfx(l) + '.md');
     assert.ok(c.includes('## [' + pkg.version + '] - ' + app.updated), 'CHANGELOG' + sfx(l));
     const heads = [...c.matchAll(/^## \[(.+?)\]/gm)].map((m) => m[1]);
-    assert.equal(heads.length, 4, 'CHANGELOG' + sfx(l) + ': ' + heads.join(' | '));
-    assert.deepEqual(heads.slice(1), [pkg.version, '0.2.0', '0.1.0'], 'CHANGELOG' + sfx(l) + ': ordinea versiunilor');
+    assert.equal(heads.length, 5, 'CHANGELOG' + sfx(l) + ': ' + heads.join(' | '));
+    assert.deepEqual(heads.slice(1), [pkg.version, '0.2.1', '0.2.0', '0.1.0'], 'CHANGELOG' + sfx(l) + ': ordinea versiunilor');
   }
 });
 
