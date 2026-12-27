@@ -2,7 +2,7 @@
 
 **English** · [Română](CONTRIBUTING.ro.md) · [Français](CONTRIBUTING.fr.md) · [Italiano](CONTRIBUTING.it.md) · [Español](CONTRIBUTING.es.md) · [Português](CONTRIBUTING.pt.md) · [Deutsch](CONTRIBUTING.de.md) · [Magyar](CONTRIBUTING.hu.md)
 
-Version: 0.3.0 · Last updated: 2026-12-26
+Version: 0.3.1 · Last updated: 2026-12-27
 
 1. Fork this repository.
 2. Make or extend a pack: on the page use the tab “Create” and download the file, or write `data/species/<latin-name>.json` files by hand (see `docs/pack-format.md`).
