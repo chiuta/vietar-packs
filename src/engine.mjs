@@ -392,6 +392,9 @@ export function draftToPack(d, today) {
 export function speciesFromForm(f, base) {
   var sp = {}, names = {}, nl = f.note_lang || 'en', latin = tidyLatin(f.latin || '');
   var put = function (lang, text) { text = String(text || '').trim(); if (text) names[lang] = text; };
+  // limbile care nu au câmp în formular rămân cum erau
+  if (base && base.names) Object.keys(base.names).forEach(function (k) { if (['en', 'ro', 'hu', 'de'].indexOf(k) < 0) names[k] = base.names[k]; });
+  if (f.x_orig && !String(f.x_name || '').trim() && String(f.x_lang || '').trim().toLowerCase() === f.x_orig) delete names[f.x_orig];
   put('en', f.name_en); put('ro', f.name_ro); put('hu', f.name_hu); put('de', f.name_de);
   if (String(f.x_name || '').trim()) names[String(f.x_lang || '').trim().toLowerCase()] = String(f.x_name).trim();
   sp.id = slugOf(latin); sp.latin = latin; sp.kingdom = f.kingdom; sp.group = f.group; sp.names = names;
@@ -412,9 +415,9 @@ export function speciesFromForm(f, base) {
   return { species: sp, problems: validateSpecies(sp) };
 }
 export function speciesToForm(sp, lang) {
-  var f = { latin: sp.latin, kingdom: sp.kingdom, group: sp.group, name_en: sp.names.en || '', name_ro: sp.names.ro || '', name_hu: sp.names.hu || '', name_de: sp.names.de || '', x_lang: '', x_name: '', toxic: sp.toxic === true ? 'yes' : sp.toxic === false ? 'no' : '', note_lang: lang || 'en', toxic_note: '', notes: '', source: sp.source || '' };
+  var f = { latin: sp.latin, kingdom: sp.kingdom, group: sp.group, name_en: sp.names.en || '', name_ro: sp.names.ro || '', name_hu: sp.names.hu || '', name_de: sp.names.de || '', x_lang: '', x_name: '', x_orig: '', toxic: sp.toxic === true ? 'yes' : sp.toxic === false ? 'no' : '', note_lang: lang || 'en', toxic_note: '', notes: '', source: sp.source || '' };
   var other = Object.keys(sp.names).filter(function (k) { return ['en', 'ro', 'hu', 'de'].indexOf(k) < 0; }).sort();
-  if (other.length) { f.x_lang = other[0]; f.x_name = sp.names[other[0]]; }
+  if (other.length) { f.x_lang = f.x_orig = other[0]; f.x_name = sp.names[other[0]]; }
   var has = function (m) { return m && hasOwn(m, f.note_lang); };
   if (!has(sp.toxic_note) && !has(sp.notes)) {
     var first = Object.keys(sp.toxic_note || {}).concat(Object.keys(sp.notes || {}));

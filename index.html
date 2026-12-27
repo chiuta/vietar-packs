@@ -3812,7 +3812,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 <meta name="application-version" content="0.3.0">
 <meta name="last-updated" content="2026-12-26">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5U9+XOqgIhIqa44ZQVeuOYZ35zEYhNm2Cgo8V17pxyY=' 'sha256-N6cuveCE1mMgQoAT5sAsjREiQMm6G4yqfYqhbhBZkXo=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-Xk8S4C+CWv8rDBc03FqqudX8DyZHqEvkbbSSHQ1IlRY=' 'sha256-HJBCk8fnwArQXi1jPcb0j4rHbeqNDzqL9t146CmB0dA=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'sha256-DwZwdVBkZ8vfGdK+3+H0mqe+QYQNCgv8hyOBOYMhr2s=' 'sha256-uKsK2ZPF2h8kwre0EIBa3vJq2NNEbIgkLlFd8OVE7gE=' 'sha256-0y/j+tMM/bxlh1scwnw8nYSJJoLazyzQCAu1g/qn4BY='; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RB0/yUMidIgW8D0CgMVzwQ9hppG/jN+UN/9BaLGlHIY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5U9+XOqgIhIqa44ZQVeuOYZ35zEYhNm2Cgo8V17pxyY=' 'sha256-N6cuveCE1mMgQoAT5sAsjREiQMm6G4yqfYqhbhBZkXo=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-xG4CDM1/7Hm5ds+x4bEfGYsStiqNfYfNoLz1Oa0G3cw=' 'sha256-HJBCk8fnwArQXi1jPcb0j4rHbeqNDzqL9t146CmB0dA=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'sha256-0y/j+tMM/bxlh1scwnw8nYSJJoLazyzQCAu1g/qn4BY=' 'sha256-DwZwdVBkZ8vfGdK+3+H0mqe+QYQNCgv8hyOBOYMhr2s=' 'sha256-uKsK2ZPF2h8kwre0EIBa3vJq2NNEbIgkLlFd8OVE7gE='; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; manifest-src 'self'; worker-src 'self'">
 <title>VietAR Packs — Regional species packs for VietAR: names, photos and sounds of local wildlife and plants</title>
 <link rel="canonical" href="https://vietar-packs.chiuta.ro/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -4465,6 +4465,9 @@ function draftToPack(d, today) {
 function speciesFromForm(f, base) {
   var sp = {}, names = {}, nl = f.note_lang || 'en', latin = tidyLatin(f.latin || '');
   var put = function (lang, text) { text = String(text || '').trim(); if (text) names[lang] = text; };
+  // limbile care nu au câmp în formular rămân cum erau
+  if (base && base.names) Object.keys(base.names).forEach(function (k) { if (['en', 'ro', 'hu', 'de'].indexOf(k) < 0) names[k] = base.names[k]; });
+  if (f.x_orig && !String(f.x_name || '').trim() && String(f.x_lang || '').trim().toLowerCase() === f.x_orig) delete names[f.x_orig];
   put('en', f.name_en); put('ro', f.name_ro); put('hu', f.name_hu); put('de', f.name_de);
   if (String(f.x_name || '').trim()) names[String(f.x_lang || '').trim().toLowerCase()] = String(f.x_name).trim();
   sp.id = slugOf(latin); sp.latin = latin; sp.kingdom = f.kingdom; sp.group = f.group; sp.names = names;
@@ -4485,9 +4488,9 @@ function speciesFromForm(f, base) {
   return { species: sp, problems: validateSpecies(sp) };
 }
 function speciesToForm(sp, lang) {
-  var f = { latin: sp.latin, kingdom: sp.kingdom, group: sp.group, name_en: sp.names.en || '', name_ro: sp.names.ro || '', name_hu: sp.names.hu || '', name_de: sp.names.de || '', x_lang: '', x_name: '', toxic: sp.toxic === true ? 'yes' : sp.toxic === false ? 'no' : '', note_lang: lang || 'en', toxic_note: '', notes: '', source: sp.source || '' };
+  var f = { latin: sp.latin, kingdom: sp.kingdom, group: sp.group, name_en: sp.names.en || '', name_ro: sp.names.ro || '', name_hu: sp.names.hu || '', name_de: sp.names.de || '', x_lang: '', x_name: '', x_orig: '', toxic: sp.toxic === true ? 'yes' : sp.toxic === false ? 'no' : '', note_lang: lang || 'en', toxic_note: '', notes: '', source: sp.source || '' };
   var other = Object.keys(sp.names).filter(function (k) { return ['en', 'ro', 'hu', 'de'].indexOf(k) < 0; }).sort();
-  if (other.length) { f.x_lang = other[0]; f.x_name = sp.names[other[0]]; }
+  if (other.length) { f.x_lang = f.x_orig = other[0]; f.x_name = sp.names[other[0]]; }
   var has = function (m) { return m && hasOwn(m, f.note_lang); };
   if (!has(sp.toxic_note) && !has(sp.notes)) {
     var first = Object.keys(sp.toxic_note || {}).concat(Object.keys(sp.notes || {}));
@@ -5058,6 +5061,8 @@ function speciesForm(L) {
   names.appendChild(field(L.t('c_name_x'), textInput('vp-f-xlang', f.x_lang, function (v) { f.x_lang = v; }, { maxlength: 3, size: 4 }), 'vp-f-xlang', 'vp-f-short'));
   names.appendChild(field(L.t('c_name_xn'), textInput('vp-f-xname', f.x_name, function (v) { f.x_name = v; }), 'vp-f-xname'));
   box.appendChild(names);
+  var kept = Object.keys((V.formBase && V.formBase.names) || {}).filter(function (k) { return ['en', 'ro', 'hu', 'de', f.x_lang].indexOf(k) < 0; }).sort();
+  if (kept.length) box.appendChild(h('p', { class: 'vp-kept', text: '+ ' + kept.map(function (k) { return k + ': ' + V.formBase.names[k]; }).join(' · ') }));
   var tox = h('div', { class: 'vp-bar' });
   tox.appendChild(field(L.t('c_toxic'), selectOf('vp-f-toxic', [['', L.t('c_tox_unk')], ['yes', L.t('c_tox_yes')], ['no', L.t('c_tox_no')]], f.toxic, function (v) { f.toxic = v; }), 'vp-f-toxic'));
   els.nlang = textInput('vp-f-nlang', f.note_lang, function () {}, { maxlength: 3, size: 4 });

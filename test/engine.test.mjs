@@ -398,3 +398,11 @@ test('datele din depozit: toate pachetele din data/dist sunt valide și coerente
     assert.equal(f, f === 'example.json' ? 'example.json' : pack.id + '.json');
   }
 });
+
+test('creatorul: actualizarea păstrează numele în limbile fără câmp', () => {
+  const base = {id: 'vulpes-vulpes', latin: 'Vulpes vulpes', kingdom: 'animalia', group: 'mammal', names: {en: 'Fox', ro: 'Vulpe', fr: 'Renard', it: 'Volpe', es: 'Zorro', bg: 'Лисица'}, toxic: false};
+  const form = E.speciesToForm(base, 'ro');
+  assert.deepEqual(E.speciesFromForm(form, base).species.names, base.names);
+  const cleared = E.speciesFromForm({...form, x_name: ''}, base).species.names;
+  assert.deepEqual(Object.keys(cleared).sort(), ['en', 'es', 'fr', 'it', 'ro']);
+});

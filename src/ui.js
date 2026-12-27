@@ -509,6 +509,8 @@ function speciesForm(L) {
   names.appendChild(field(L.t('c_name_x'), textInput('vp-f-xlang', f.x_lang, function (v) { f.x_lang = v; }, { maxlength: 3, size: 4 }), 'vp-f-xlang', 'vp-f-short'));
   names.appendChild(field(L.t('c_name_xn'), textInput('vp-f-xname', f.x_name, function (v) { f.x_name = v; }), 'vp-f-xname'));
   box.appendChild(names);
+  var kept = Object.keys((V.formBase && V.formBase.names) || {}).filter(function (k) { return ['en', 'ro', 'hu', 'de', f.x_lang].indexOf(k) < 0; }).sort();
+  if (kept.length) box.appendChild(h('p', { class: 'vp-kept', text: '+ ' + kept.map(function (k) { return k + ': ' + V.formBase.names[k]; }).join(' · ') }));
   var tox = h('div', { class: 'vp-bar' });
   tox.appendChild(field(L.t('c_toxic'), selectOf('vp-f-toxic', [['', L.t('c_tox_unk')], ['yes', L.t('c_tox_yes')], ['no', L.t('c_tox_no')]], f.toxic, function (v) { f.toxic = v; }), 'vp-f-toxic'));
   els.nlang = textInput('vp-f-nlang', f.note_lang, function () {}, { maxlength: 3, size: 4 });
